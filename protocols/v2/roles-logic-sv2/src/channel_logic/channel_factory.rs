@@ -273,6 +273,7 @@ impl ChannelFactory {
                 target,
                 extranonce_size: max_extranonce_size,
                 extranonce_prefix,
+                group_channel_id: 0,
             };
             self.extended_channels.insert(channel_id, success.clone());
             let mut result = vec![Mining::OpenExtendedMiningChannelSuccess(success)];
@@ -319,6 +320,7 @@ impl ChannelFactory {
             target,
             extranonce_size,
             extranonce_prefix,
+            group_channel_id: 0,
         };
         self.extended_channels.insert(channel_id, success.clone());
         Some(())

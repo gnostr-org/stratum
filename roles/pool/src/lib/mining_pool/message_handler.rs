@@ -362,6 +362,7 @@ impl ParseMiningMessagesFromDownstream<()> for Downstream {
                 .clone()
                 .try_into()?,
             extranonce_size: extended_channel.get_rollable_extranonce_size(),
+            group_channel_id: 0,
         }
         .into_static();
 

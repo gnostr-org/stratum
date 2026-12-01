@@ -193,6 +193,12 @@ pub struct OpenExtendedMiningChannelSuccess<'decoder> {
     pub extranonce_size: u16,
     /// Bytes used as implicit first part of extranonce
     pub extranonce_prefix: B032<'decoder>,
+    /// Group channel the new channel belongs to (sv2-spec PR 162: group
+    /// channels contain standard and/or extended channels). 0 when the
+    /// channel is not in a group. Backported from the current SV2 spec so
+    /// this v1.4.0 crate matches modern official stratum (rbitcoin, the
+    /// cpu_miner_sv2 stratum-core). Encoded last.
+    pub group_channel_id: u32,
 }
 
 impl fmt::Display for OpenExtendedMiningChannelSuccess<'_> {
